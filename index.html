@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Skills Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --teal: #0e7490;
+  --teal-light: #22d3ee;
+  --red: #ef4444;
+  --green: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+.bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; animation: drift 12s ease-in-out infinite alternate; }
+.orb1 { width: 500px; height: 500px; background: #0e7490; top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: #0f766e; top: 40%; right: -80px; animation-delay: 3s; }
+.orb3 { width: 300px; height: 300px; background: #1d4ed8; bottom: 10%; left: 20%; animation-delay: 6s; }
+@keyframes drift { from{transform:translate(0,0) scale(1)} to{transform:translate(30px,40px) scale(1.08)} }
+
+.sticky {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(10,22,40,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(14,116,144,0.3); padding: 10px 20px;
+}
+.sticky-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill { padding: 5px 14px; border-radius: 20px; font-size: .8em; font-weight: 600; white-space: nowrap; }
+.pill-q { background: rgba(255,255,255,.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,.2); }
+.pill-c { background: rgba(16,185,129,.2); color: #6ee7b7; border: 1px solid #10b981; }
+.pill-w { background: rgba(239,68,68,.2); color: #fca5a5; border: 1px solid #ef4444; }
+.pill-p { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid #f59e0b; }
+.prog-wrap { flex:1; background: rgba(255,255,255,.1); border-radius: 8px; height: 6px; min-width: 60px; overflow: hidden; }
+.prog-fill { background: linear-gradient(90deg, var(--teal), var(--teal-light)); height: 100%; border-radius: 8px; transition: width .5s; }
+
+#startScreen { position: relative; z-index: 1; max-width: 680px; margin: 100px auto 0; padding: 20px; }
+.start-card {
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+  border: 1px solid rgba(14,116,144,0.4); border-radius: 24px; padding: 44px 40px;
+  box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.cross-icon {
+  font-size: 3.5em; display: block; text-align: center; margin-bottom: 14px;
+  animation: pulse-icon 3s ease-in-out infinite;
+}
+@keyframes pulse-icon {
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(34,211,238,.4))}
+  50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(34,211,238,.8))}
+}
+.start-card h1 {
+  font-family: 'Playfair Display', serif; font-size: 2.2em; font-weight: 900;
+  color: #fff; text-align: center; margin-bottom: 6px;
+}
+.subtitle { text-align: center; color: var(--teal-light); font-size: .95em; margin-bottom: 28px; opacity: .85; }
+.section-label { color: #94a3b8; font-size: .8em; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+.filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filter-btn {
+  padding: 7px 16px; border-radius: 20px; cursor: pointer; font-size: .85em; font-weight: 500;
+  transition: all .2s; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); color: #94a3b8;
+}
+.filter-btn:hover { border-color: var(--teal-light); color: var(--teal-light); background: rgba(34,211,238,.08); }
+.filter-btn.active {
+  background: linear-gradient(135deg,rgba(14,116,144,.5),rgba(34,211,238,.2));
+  border-color: var(--teal-light); color: var(--teal-light); box-shadow: 0 0 14px rgba(34,211,238,.2);
+}
+.start-info { color: #64748b; font-size: .9em; text-align: center; margin-bottom: 22px; }
+.start-info span { color: var(--teal-light); font-weight: 700; }
+.btn-start {
+  width: 100%; padding: 16px; border: none; border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal), #0891b2);
+  color: #fff; font-size: 1.1em; font-weight: 700; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .25s; box-shadow: 0 8px 30px rgba(14,116,144,.5);
+}
+.btn-start:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(14,116,144,.6); }
+.by-line { text-align:center; color:#334155; font-size:.8em; letter-spacing:2px; margin-top:18px; font-weight:600; }
+.by-line span { color: var(--teal-light); }
+
+#quizWrapper { display: none; padding-top: 75px; position: relative; z-index: 1; }
+
+.q-card {
+  max-width: 820px; margin: 18px auto; padding: 28px 32px;
+  background: rgba(255,255,255,0.97); border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.3);
+  border-left: 5px solid rgba(14,116,144,0.3);
+  transition: border-color .35s; animation: slideIn .35s ease both;
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.q-card.answered-correct { border-left-color: var(--green); }
+.q-card.answered-wrong   { border-left-color: var(--red); }
+
+.q-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.q-num {
+  background: linear-gradient(135deg, var(--teal), #0891b2);
+  color: #fff; min-width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .85em; flex-shrink: 0;
+}
+.cat-tag {
+  background: linear-gradient(135deg,#0e7490,#0891b2);
+  color: #fff; padding: 3px 12px; border-radius: 20px; font-size: .72em; font-weight: 600;
+}
+.q-text { font-size: 1.06em; font-weight: 600; color: #0f172a; line-height: 1.6; margin-bottom: 18px; }
+
+.opts { display: flex; flex-direction: column; gap: 9px; }
+.opt {
+  padding: 12px 18px; border: 2px solid #e2e8f0; border-radius: 12px;
+  cursor: pointer; font-size: .96em; text-align: left;
+  background: #fff; color: #334155; transition: all .18s;
+  font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 10px;
+  width: 100%;
+}
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #f1f5f9; border: 2px solid #cbd5e1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8em; font-weight: 700; color: #64748b; flex-shrink: 0; transition: all .18s;
+}
+.opt:hover:not(:disabled) { border-color: var(--teal); background: #f0fdfa; transform: translateX(5px); }
+.opt:hover:not(:disabled) .opt-letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+.opt.correct { border-color: var(--green); background: #f0fdf4; color: #065f46; font-weight: 600; }
+.opt.correct .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
+.opt.wrong   { border-color: var(--red); background: #fef2f2; color: #7f1d1d; }
+.opt.wrong .opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
+.opt:disabled { cursor: default; }
+
+.q-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-size: .88em; line-height: 1.6; display: none; }
+.q-feedback.correct { background: #f0fdf4; border-left: 4px solid var(--green); color: #065f46; }
+.q-feedback.wrong   { background: #fef2f2; border-left: 4px solid var(--red); color: #7f1d1d; }
+
+.submit-wrap { max-width: 820px; margin: 24px auto; text-align: center; padding: 0 20px; }
+.btn-submit {
+  padding: 16px 70px; border: none; border-radius: 14px;
+  background: linear-gradient(135deg,var(--teal),#0891b2);
+  color: #fff; font-size: 1.1em; font-weight: 700; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s; box-shadow: 0 8px 30px rgba(14,116,144,.5);
+}
+.btn-submit:hover { transform: translateY(-3px); }
+.btn-submit:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+#resultsBox {
+  max-width: 820px; margin: 24px auto; padding: 40px;
+  background: rgba(255,255,255,.97); border-radius: 24px;
+  text-align: center; display: none;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4); animation: slideIn .4s ease;
+}
+#resultsBox h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 2em; margin-bottom: 8px; }
+.score-ring { width: 160px; height: 160px; margin: 20px auto; position: relative; }
+.score-ring svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 12; }
+.ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1); }
+.score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-center .big   { font-size: 2.4em; font-weight: 900; color: var(--navy); font-family: 'Playfair Display', serif; }
+.score-center .small { font-size: .8em; color: #64748b; }
+.result-msg { font-size: 1.05em; color: #475569; margin: 10px 0 24px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card  { border-radius: 16px; padding: 16px 10px; }
+.stat-card.c { background: #f0fdf4; border: 2px solid #10b981; }
+.stat-card.w { background: #fef2f2; border: 2px solid #ef4444; }
+.stat-card.p { background: #fffbeb; border: 2px solid #f59e0b; }
+.stat-card .num { font-size: 2em; font-weight: 900; font-family: 'Playfair Display', serif; }
+.stat-card.c .num { color: #10b981; }
+.stat-card.w .num { color: #ef4444; }
+.stat-card.p .num { color: #f59e0b; }
+.stat-card .lbl { font-size: .8em; color: #64748b; margin-top: 4px; }
+.btn-re, .btn-home {
+  width: 100%; padding: 14px; border: none; border-radius: 14px;
+  font-size: 1.05em; font-weight: 700; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; margin-bottom: 10px; transition: all .2s;
+}
+.btn-re   { background: linear-gradient(135deg,var(--teal),#0891b2); color: #fff; }
+.btn-home { background: #f1f5f9; color: #475569; }
+.btn-re:hover   { transform: translateY(-2px); }
+.btn-home:hover { background: #e2e8f0; }
+.review-section { text-align: left; margin-top: 24px; }
+.review-section h3 { color: var(--navy); font-size: 1.1em; margin-bottom: 14px; font-family: 'Playfair Display', serif; }
+.rev-item { padding: 14px 16px; border-radius: 12px; margin-bottom: 10px; font-size: .88em; line-height: 1.6; }
+.rev-item.wrong { background: #fef2f2; border-left: 4px solid var(--red); }
+.rev-item .rt   { font-weight: 700; margin-bottom: 5px; color: #1e293b; }
+.rev-item .exp  { color: #64748b; font-size: .9em; margin-top: 5px; }
+
+@media(max-width:600px){
+  .start-card{padding:28px 22px}
+  .start-card h1{font-size:1.7em}
+  .q-card{padding:20px 18px;margin:14px 12px}
+  #resultsBox{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="sticky" id="stickyBar" style="display:none">
+  <div class="sticky-inner">
+    <div class="pill pill-q" id="sNum">0/0</div>
+    <div class="pill pill-c" id="sC">✅ 0</div>
+    <div class="pill pill-w" id="sW">❌ 0</div>
+    <div class="pill pill-p" id="sP">📊 0%</div>
+    <div class="prog-wrap"><div class="prog-fill" id="sFill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="start-card">
+    <span class="cross-icon">💻</span>
+    <h1>Computer Skills Quiz</h1>
+    <p class="subtitle">Hardware · Windows 10 · Microsoft Office · 73 Questions</p>
+    <p class="section-label">اختر الموضوع</p>
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="selectCat('all',this)">📚 الكل (73)</button>
+      <button class="filter-btn" onclick="selectCat('hardware',this)">🖥️ Hardware (30)</button>
+      <button class="filter-btn" onclick="selectCat('windows',this)">🪟 Windows 10 (12)</button>
+      <button class="filter-btn" onclick="selectCat('office',this)">📄 Microsoft Office (31)</button>
+    </div>
+    <p class="start-info">عدد الأسئلة: <span id="qCount">73</span> سؤال</p>
+    <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ▶</button>
+    <div class="by-line">BY <span>MOSTAFA SALLAM</span></div>
+  </div>
+</div>
+
+<div id="quizWrapper">
+  <div id="cardsContainer"></div>
+  <div class="submit-wrap">
+    <button class="btn-submit" id="submitBtn" onclick="showResults()" disabled>عرض النتيجة 🎯</button>
+  </div>
+  <div id="resultsBox">
+    <h2>🎉 انتهى الاختبار!</h2>
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0e7490"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="80" cy="80" r="64"/>
+        <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="64" stroke-dasharray="402" stroke-dashoffset="402"/>
+      </svg>
+      <div class="score-center">
+        <span class="big" id="rScore">0</span>
+        <span class="small">من <span id="rTotal">0</span></span>
+      </div>
+    </div>
+    <div class="result-msg" id="rMsg"></div>
+    <div class="stats-grid">
+      <div class="stat-card c"><div class="num" id="rC">0</div><div class="lbl">✅ صح</div></div>
+      <div class="stat-card w"><div class="num" id="rW">0</div><div class="lbl">❌ غلط</div></div>
+      <div class="stat-card p"><div class="num" id="rP">0%</div><div class="lbl">📊 النسبة</div></div>
+    </div>
+    <button class="btn-re"   onclick="startQuiz()">🔄 إعادة الاختبار</button>
+    <button class="btn-home" onclick="goHome()">🏠 الرئيسية</button>
+    <div class="review-section" id="reviewDiv"></div>
+  </div>
+</div>
+
+<script>
+const LETTERS = ['A','B','C','D','E'];
+
+const CAT_LABELS = {
+  hardware: '🖥️ Hardware',
+  windows:  '🪟 Windows 10',
+  office:   '📄 Microsoft Office'
+};
+
+// ── ALL QUESTIONS — answers fixed as in PDF ──
+const ALL = [
+  // ══════════════ HARDWARE ══════════════
+  {n:1, cat:'hardware',
+   q:"Where is RAM located?",
+   opts:["Mother Board","Expansion Board","External Drive","None"], c:0,
+   exp:"RAM is located on the Motherboard, directly connected to the CPU for fast data access."},
+  {n:2, cat:'hardware',
+   q:"A computer contain…?",
+   opts:["Motherboard","Hard disk drive","Central processing unit","All of the above"], c:3,
+   exp:"A computer contains all these components: Motherboard, Hard disk drive, and CPU."},
+  {n:3, cat:'hardware',
+   q:"Storage which lose data after power off is called………?",
+   opts:["Hard disc","Flash memory","Ram","Rom"], c:2,
+   exp:"RAM (Random Access Memory) is volatile — it loses all data when the computer is powered off."},
+  {n:4, cat:'hardware',
+   q:"Which of these choices is an example of input device?",
+   opts:["Key board","Monitor","Mouse","Both 1 & 3"], c:3,
+   exp:"Both Keyboard and Mouse are input devices. A Monitor is an output device."},
+  {n:5, cat:'hardware',
+   q:"A printer is an ……… device?",
+   opts:["Input","Output","Processing","Monitor"], c:1,
+   exp:"A printer is an output device — it produces a physical printed output from the computer."},
+  {n:6, cat:'hardware',
+   q:"Which memory is known as volatile memory?",
+   opts:["RAM","ROM","Floppy","All of the above"], c:0,
+   exp:"RAM is volatile memory — its contents are lost when power is removed. ROM is non-volatile."},
+  {n:7, cat:'hardware',
+   q:"All of the following are examples of input devices except?",
+   opts:["Scanner","Mouse","Printer","Keyboard"], c:2,
+   exp:"A Printer is an output device, not an input device. Scanner, Mouse, and Keyboard are all input devices."},
+  {n:8, cat:'hardware',
+   q:"Video, sound, and network cards are all examples of…..?",
+   opts:["Adapter cards","Hard disks","Processors","Input unit"], c:0,
+   exp:"Video, sound, and network cards are all expansion/adapter cards that plug into the motherboard."},
+  {n:9, cat:'hardware',
+   q:"A byte can be represented in the range of 0 to …..?",
+   opts:["2","255","256","1024"], c:1,
+   exp:"A byte = 8 bits. Range is 0–255 (256 total values = 2⁸). Maximum value is 255."},
+  {n:10, cat:'hardware',
+   q:"Which of the following device can be used to store large amounts of data?",
+   opts:["Flash memory","CDROM","FLOPPY DISK","HARD DISK"], c:3,
+   exp:"Hard Disk drives offer the largest storage capacity, capable of storing terabytes of data."},
+  {n:11, cat:'hardware',
+   q:"Desktop computers, laptops, gaming consoles, sound and navigation systems for cars, PDAs, tablets, smartphones, and calculators are all types of…..?",
+   opts:["Microcomputers","Supercomputers","Mainframe computers","None"], c:0,
+   exp:"All these devices are Microcomputers — personal computers designed for individual use."},
+  {n:12, cat:'hardware',
+   q:"Health institutions, banks, educational institutions, and insurance companies use __ to store data and run their daily operations…..?",
+   opts:["Microcomputers","Supercomputers","Mainframe computers","None"], c:2,
+   exp:"Mainframe computers are used by large organizations for high-volume data processing."},
+  {n:13, cat:'hardware',
+   q:"Used for research and exploration purposes because they can process massive amounts of data…?",
+   opts:["Microcomputers","Supercomputers","Mainframe computers","None"], c:1,
+   exp:"Supercomputers are the fastest, used for scientific research and space exploration."},
+  {n:14, cat:'hardware',
+   q:"Unix, Linux, Mac OS, and Microsoft Windows are all…?",
+   opts:["Operating system","Application Software","Device Drivers","Utilities"], c:0,
+   exp:"Unix, Linux, Mac OS, and Windows are all Operating Systems — they manage hardware resources."},
+  {n:15, cat:'hardware',
+   q:"System software designed to help analyze, configure, optimize, or maintain a computer like (Disk defragmenters) is called….?",
+   opts:["Operating system","Application Software","Device Drivers","Utilities"], c:3,
+   exp:"Utility software (disk defragmenters, antivirus, backup tools) maintains and optimizes the computer."},
+  {n:16, cat:'hardware',
+   q:"Microsoft Office is an example for…..?",
+   opts:["Operating system","Application Software","Device Drivers","Utilities"], c:1,
+   exp:"Microsoft Office is Application Software — programs designed to perform specific tasks for users."},
+  {n:17, cat:'hardware',
+   q:"The read/write mechanism. It depends on the rotational speed of a disk, which is measured in……?",
+   opts:["rpm","m/s","Kg","meter"], c:0,
+   exp:"Disk rotational speed is measured in RPM (Revolutions Per Minute). Common: 5400 & 7200 RPM."},
+  {n:18, cat:'hardware',
+   q:"Factors that can control CPU performance…..?",
+   opts:["Cache memory","Multiple cores","CPU Speed","Generation","All of the above"], c:4,
+   exp:"All these factors affect CPU: cache memory, multiple cores, clock speed, and processor generation."},
+  {n:19, cat:'hardware',
+   q:"An internet speed of 8Mbps Can used to download with speed of…..?",
+   opts:["8 MBps","4 MBps","2 MBps","1 MBps"], c:3,
+   exp:"8 Mbps (megabits) ÷ 8 = 1 MBps (megabyte). There are 8 bits in 1 byte."},
+  {n:20, cat:'hardware',
+   q:"The GPUs interface with the motherboard by….?",
+   opts:["AGP slot","PCI slot","Ram slot","Cpu socket"], c:0,
+   exp:"GPUs interface with the motherboard via AGP (Accelerated Graphics Port) or PCIe slots."},
+  {n:21, cat:'hardware',
+   q:"The __ typically handles communications among the CPU, RAM, and PCI Express (or AGP)?",
+   opts:["Northbridge","Southbridge","Ram","Cpu"], c:0,
+   exp:"The Northbridge manages high-speed communications between the CPU, RAM, and graphics card."},
+  {n:22, cat:'hardware',
+   q:"The __ is an IC on the motherboard responsible for communication between the hard drive controller, I/O controller and the sound card, USB, PCI, ISA, IDE, BIOS, and Ethernet?",
+   opts:["Northbridge","Southbridge","Ram","Cpu"], c:1,
+   exp:"The Southbridge handles communication between slower I/O devices like USB, audio, and storage."},
+  {n:23, cat:'hardware',
+   q:"The more modern solution, supporting larger hard drives, faster boot times, more security features, and—conveniently—graphics and mouse cursors?",
+   opts:["UEFI","Bios","C-mos","Legacy"], c:0,
+   exp:"UEFI is the modern replacement for BIOS, supporting larger drives, faster boot, and secure boot."},
+  {n:24, cat:'hardware',
+   q:"HDMI digital signals transmit data in bits of data (on or off) in varying frequencies…?",
+   opts:["True","False"], c:0,
+   exp:"True. HDMI transmits digital data as binary signals (0s and 1s) at varying frequencies."},
+  {n:25, cat:'hardware',
+   q:"HDMI video cables and ports transmit data in analog?",
+   opts:["True","False"], c:1,
+   exp:"False. HDMI transmits digital signals, NOT analog. This is a key advantage over older VGA."},
+  {n:26, cat:'hardware',
+   q:"What is the fastest drive type of the following?",
+   opts:["Hdd","Ssd","M.2 ssd","Flash"], c:2,
+   exp:"M.2 SSD is the fastest — uses NVMe protocol over PCIe, many times faster than SATA SSDs and HDDs."},
+  {n:27, cat:'hardware',
+   q:"What is the most powerful ram type in the following?",
+   opts:["SD RAM","RD RAM","DD RAM","None"], c:2,
+   exp:"DDR RAM (Double Data Rate) is the most powerful and current standard. DDR5 is the latest generation."},
+  {n:28, cat:'hardware',
+   q:"You can test a Power Supply Without Multimeter by make short on the ___pin until you hear a fan during working?",
+   opts:["(green-black)","(red-black)","Any two pin","We can't"], c:0,
+   exp:"Short the green wire (PS_ON) to any black wire (ground) on the 24-pin connector to trigger the fan."},
+  {n:29, cat:'hardware',
+   q:"If you have motherboard with 4 ram slot (2 black &2 blue) and 2 ram (4g and 2g) which is the most preferred?",
+   opts:["(ram 2g) >black slot (ram 4g) >black slot","(ram 2g) >blue slot (ram 4g) >blue slot","(ram 2g) >blue slot (ram 4g) >black slot","All is the same"], c:2,
+   exp:"For dual-channel, install (2g) in blue slot and (4g) in black slot to match color-coded channels."},
+  {n:30, cat:'hardware',
+   q:"Socket used the motherboard for (mouse - keyboard - scanner - printer - external hard disk)?",
+   opts:["VGA","HDMI","PS2","USB"], c:3,
+   exp:"USB (Universal Serial Bus) is the standard port for mice, keyboards, scanners, printers, and external drives."},
+
+  // ══════════════ WINDOWS 10 ══════════════
+  {n:31, cat:'windows',
+   q:"You can view the basic information about your computer, such as Windows edition, processor, system type, full computer name, Windows activation by pressing…..?",
+   opts:["WIN + R","Ctrl + WIN + D button","WIN + Tab","WIN + Pause"], c:3,
+   exp:"WIN + Pause/Break opens System Properties showing Windows edition, processor info, RAM, and computer name."},
+  {n:32, cat:'windows',
+   q:"You can use start run dialog by pressing…?",
+   opts:["WIN + Pause","WIN + R","Ctrl + WIN + D button","WIN + Tab"], c:1,
+   exp:"WIN + R opens the Run dialog box to quickly launch programs or access system tools."},
+  {n:33, cat:'windows',
+   q:"You can add a new virtual desktop by pressing….?",
+   opts:["WIN + R","WIN + Pause","Ctrl + WIN + D button","WIN + Tab"], c:2,
+   exp:"Ctrl + WIN + D creates a new virtual desktop in Windows 10."},
+  {n:34, cat:'windows',
+   q:"You can switch between your applications by pressing the……?",
+   opts:["Ctrl + WIN + D button","WIN + R","WIN + Pause","WIN + Tab"], c:3,
+   exp:"WIN + Tab opens Task View in Windows 10, showing all open windows and virtual desktops."},
+  {n:35, cat:'windows',
+   q:"You can open File Explorer by pressing…..?",
+   opts:["Ctrl + WIN + D button","WIN + R","WIN + Pause","WIN + E button"], c:3,
+   exp:"WIN + E opens File Explorer directly, giving quick access to files and folders."},
+  {n:36, cat:'windows',
+   q:"You can Installing and Uninstalling Applications by open run dialog and then type",
+   opts:["appwiz.cpl","misconfig","ping","msinfo32"], c:0,
+   exp:"'appwiz.cpl' in Run dialog opens Programs and Features (Add/Remove Programs)."},
+  {n:37, cat:'windows',
+   q:"To get more detailed system information You can use WIN + R to start run dialog and type",
+   opts:["appwiz.cpl","ping","command promp","msinfo32 or dxdiag"], c:3,
+   exp:"'msinfo32' shows detailed hardware/software info. 'dxdiag' shows DirectX diagnostics."},
+  {n:38, cat:'windows',
+   q:"You can view your computer's file and folder structure and access files and folders from File Explorer from the",
+   opts:["Ribbon","Preview/Details pane","Search","Navigation pane"], c:3,
+   exp:"The Navigation Pane on the left shows the folder tree structure for browsing files and folders."},
+  {n:39, cat:'windows',
+   q:"You can perform layout, formatting, and sharing tasks, as well as see how File Explorer displays your files and folders from",
+   opts:["Ribbon","Search","Navigation pane","Preview/Details pane"], c:0,
+   exp:"The Ribbon in File Explorer contains tabs (Home, Share, View) for layout, formatting, and sharing tasks."},
+  {n:40, cat:'windows',
+   q:"You can adjust the size of text, orientation. And resolution settings for your computer from",
+   opts:["Task bar","Display Setting","Notification area","Any icons"], c:1,
+   exp:"Display Settings (right-click desktop > Display Settings) adjusts text size, resolution, and orientation."},
+  {n:41, cat:'windows',
+   q:"Located in the far right of the taskbar",
+   opts:["Start bottom","Cortana","Windows Action Center","Search"], c:2,
+   exp:"The Windows Action Center (notification bell) is at the far right of the taskbar."},
+  {n:42, cat:'windows',
+   q:"You can still clicking on the microphone button on task bar to use your voice to speak to your computer by using",
+   opts:["Cortana","Yourself","Desktop","Icons"], c:0,
+   exp:"Cortana is Microsoft's virtual assistant — click its microphone icon on the taskbar for voice commands."},
+
+  // ══════════════ MICROSOFT OFFICE ══════════════
+  {n:43, cat:'office',
+   q:"Which of the following best describes the Ribbon?",
+   opts:["A slider that you can use to zoom the document","A toolbar with various commands","A feature that can translate text into any language","A cable that connects your computer to a printer"], c:1,
+   exp:"The Ribbon is a toolbar interface that organizes commands into tabs and groups."},
+  {n:44, cat:'office',
+   q:"Which methods can you use to move text from one part of the document to another?",
+   opts:["Press the Print Screen key on your keyboard","Go to Backstage view and click the Move button","Press the delete key on your keyboard","Cut and paste the text"], c:3,
+   exp:"Cut (Ctrl+X) and Paste (Ctrl+V) is the standard method to move text in Office documents."},
+  {n:45, cat:'office',
+   q:"Suppose you made an error while writing allot of words, so the way for you to correct your mistake?",
+   opts:["Delete all of the text and start over","Use the font feature","Use the Spelling and Grammar feature","Use the clipboard"], c:2,
+   exp:"The Spelling and Grammar feature (F7) checks and highlights errors automatically."},
+  {n:46, cat:'office',
+   q:"To Change page orientation to landscape or portrait use the ________ tap",
+   opts:["File","Home","Layout","Insert"], c:2,
+   exp:"Page orientation (Portrait/Landscape) is in the Layout tab > Page Setup > Orientation."},
+  {n:47, cat:'office',
+   q:"In Microsoft office to Create a New Document",
+   opts:["Ctrl + O","Ctrl + S","Ctrl + P","Ctrl + N"], c:3,
+   exp:"Ctrl + N creates a New document in all Microsoft Office applications."},
+  {n:48, cat:'office',
+   q:"In Microsoft office to Open a Document",
+   opts:["Ctrl + O","Ctrl + N","Ctrl + S","Ctrl + P"], c:0,
+   exp:"Ctrl + O opens the Open dialog to browse and open existing documents."},
+  {n:49, cat:'office',
+   q:"In Microsoft office to Save a Document",
+   opts:["Ctrl + O","Ctrl + N","Ctrl + S","Ctrl + P"], c:2,
+   exp:"Ctrl + S saves the current document. New documents show the Save As dialog."},
+  {n:50, cat:'office',
+   q:"In Microsoft office to Print or Preview a Document",
+   opts:["Ctrl + O","Ctrl + P","Ctrl + N","Ctrl + S"], c:1,
+   exp:"Ctrl + P opens the Print dialog which also shows a print preview of your document."},
+  {n:51, cat:'office',
+   q:"If you want to add text to the top of every page in your document, which feature would you use?",
+   opts:["View","Footer","Header","Backstage view"], c:2,
+   exp:"A Header appears at the top of every page. Insert > Header to add text."},
+  {n:52, cat:'office',
+   q:"The process of removing unwanted part of an image is called…?",
+   opts:["Hiding","Bordering","Cropping","Cutting"], c:2,
+   exp:"Cropping removes unwanted edges of an image. Picture Format tab > Crop tool."},
+  {n:53, cat:'office',
+   q:"We can insert a page number at…?",
+   opts:["Header","Footer","Both A and B","None"], c:2,
+   exp:"Page numbers can be inserted in both the Header (top) and Footer (bottom) of a document."},
+  {n:54, cat:'office',
+   q:"To Go to end of a document, press __ from keyboard",
+   opts:["Num Lock","End","Tab","Home"], c:1,
+   exp:"Ctrl + End moves to the very end of a document. End key alone moves to end of the current line."},
+  {n:55, cat:'office',
+   q:"To align right the selected text, the shortcut key is",
+   opts:["Ctrl + R","Ctrl + L","Ctrl + J","Ctrl + U"], c:0,
+   exp:"Ctrl + R = Right align. Ctrl + L = Left, Ctrl + E = Center, Ctrl + J = Justify."},
+  {n:56, cat:'office',
+   q:"Which Is Not A Font Style?",
+   opts:["Bold","Italic","Regular","Superscript"], c:3,
+   exp:"Superscript is a text effect/position, not a font style. Font Styles are Bold, Italic, and Regular."},
+  {n:57, cat:'office',
+   q:"A feature of MS Office that save a copy of the document in another location with another name",
+   opts:["Save","Auto Save","Backup","Save As"], c:3,
+   exp:"Save As (F12) saves a copy with a new name or in a different location, preserving the original."},
+  {n:58, cat:'office',
+   q:"Which of these software applications was not part of Microsoft Office?",
+   opts:["Paint","PowerPoint","Excel","MS Word"], c:0,
+   exp:"Paint is a standalone Windows accessory, not part of the Microsoft Office suite."},
+  {n:59, cat:'office',
+   q:"We can start MS Word by typing __ in the Run Dialog box.",
+   opts:["word.exe","winword.exe","msword.exe","docx.exe"], c:1,
+   exp:"Type 'winword.exe' in the Run dialog (WIN + R) to launch Microsoft Word directly."},
+  {n:60, cat:'office',
+   q:"Which application is using sheets that comes with MS Office software group?",
+   opts:["MS Word","MS PowerPoint","MS Excel","MS Access"], c:2,
+   exp:"MS Excel is the spreadsheet application in Office that uses sheets (worksheets) in workbooks."},
+  {n:61, cat:'office',
+   q:"The options Portrait and Landscape comes under",
+   opts:["Paper Size","Page Orientation","Page Margins","Page Rotation"], c:1,
+   exp:"Portrait and Landscape are Page Orientation options in Layout tab > Page Setup > Orientation."},
+  {n:62, cat:'office',
+   q:"Which shortcut make selected text Italic?",
+   opts:["Ctrl + I","Ctrl + A","Ctrl + S","Ctrl + V"], c:0,
+   exp:"Ctrl + I = Italic. Ctrl + B = Bold, Ctrl + U = Underline."},
+  {n:63, cat:'office',
+   q:"We have copied an image from one document, now which shortcut will we used to paste it in another document?",
+   opts:["Ctrl + P","Ctrl + X","Ctrl + V","Ctrl + S"], c:2,
+   exp:"Ctrl + V is the universal Paste shortcut. Ctrl + C = Copy, Ctrl + X = Cut."},
+  {n:64, cat:'office',
+   q:"What does the Function Key - F12 do when you are using MS Office (Word, Excel, PowerPoint, etc.)",
+   opts:["Open 'Save As' Dialog Box","Shows 'Open' Dialog Box","Display 'Save' Dialog Box","Opens 'Font' Dialog Box"], c:0,
+   exp:"F12 opens the Save As dialog box in all Microsoft Office applications."},
+  {n:65, cat:'office',
+   q:"Which shortcut is used to select entire (all) text?",
+   opts:["Ctrl + I","Ctrl + A","Ctrl + S","Ctrl + V"], c:1,
+   exp:"Ctrl + A selects All text in the document. Works in Word, Excel, and most text editors."},
+  {n:66, cat:'office',
+   q:"What is the shortcut key to search for any Spelling mistake on a document?",
+   opts:["F2","F5","F7","F9"], c:2,
+   exp:"F7 opens the Spelling and Grammar checker in Microsoft Office."},
+  {n:67, cat:'office',
+   q:"Which one of these is a valid Font Style?",
+   opts:["Superscript","Subscript","Regular","Strikethrough"], c:2,
+   exp:"Regular (Normal) is a valid Font Style. Superscript, Subscript, and Strikethrough are text effects."},
+  {n:68, cat:'office',
+   q:"You can Protect Document by password by using Encrypt with Password from file tab and select the",
+   opts:["New","Info","Open","Save"], c:1,
+   exp:"File > Info > Protect Document > Encrypt with Password to set a document password."},
+  {n:69, cat:'office',
+   q:"You can add a custom lists like (sat-sun-mon etc.) in excel from file >> options >> and select",
+   opts:["New","Save as","Advanced","Save"], c:2,
+   exp:"File > Options > Advanced > Edit Custom Lists allows adding custom auto-fill sequences in Excel."},
+  {n:70, cat:'office',
+   q:"You can add charts in MS office by selecting",
+   opts:["Home","Tap","Design","Insert File"], c:3,
+   exp:"To insert a chart in MS Office, go to Insert tab > Charts group."},
+  {n:71, cat:'office',
+   q:"The best application in MS for making a presentation is",
+   opts:["Word","Excel","Access","PowerPoint"], c:3,
+   exp:"Microsoft PowerPoint is designed for presentations with slides, animations, and multimedia."},
+  {n:72, cat:'office',
+   q:"The best application in MS to create a book is",
+   opts:["Word","Excel","Access","PowerPoint"], c:0,
+   exp:"Microsoft Word is the best for documents, reports, and books with text formatting and layout."},
+  {n:73, cat:'office',
+   q:"The best application in MS for calculation is",
+   opts:["Word","Excel","Outlook","PowerPoint"], c:1,
+   exp:"Microsoft Excel is designed for calculations, data analysis, and numerical computations."}
+];
+
+let selCat='all', questions=[], answered=0, score=0, wrong=0;
+
+function selectCat(cat, btn) {
+  selCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const n = cat==='all' ? ALL.length : ALL.filter(q=>q.cat===cat).length;
+  document.getElementById('qCount').textContent = n;
+}
+
+function startQuiz() {
+  questions = selCat==='all' ? [...ALL] : ALL.filter(q=>q.cat===selCat);
+  answered=0; score=0; wrong=0;
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('resultsBox').style.display='none';
+  document.getElementById('quizWrapper').style.display='block';
+  document.getElementById('stickyBar').style.display='block';
+  updateSticky();
+  renderCards();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderCards() {
+  const container = document.getElementById('cardsContainer');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className='q-card'; card.id='card-'+i;
+    card.style.animationDelay = Math.min(i*0.02, 0.6)+'s';
+
+    // Build options WITH fixed letter labels matching the PDF
+    const optsHtml = q.opts.map((opt, oi) => `
+      <button class="opt" data-orig="${oi}" onclick="checkAns(${i},${oi},${q.c})">
+        <div class="opt-letter">${LETTERS[oi]}</div>
+        <span>${opt}</span>
+      </button>`).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">Q${q.n}</div>
+        <div class="cat-tag">${CAT_LABELS[q.cat]||q.cat}</div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="opts-${i}">${optsHtml}</div>
+      <div class="q-feedback" id="fb-${i}"></div>`;
+    container.appendChild(card);
+  });
+  document.getElementById('submitBtn').disabled = true;
+}
+
+function checkAns(qIdx, chosen, correct) {
+  const optsDiv = document.getElementById('opts-'+qIdx);
+  if(optsDiv.querySelector('.correct,.wrong')) return;
+  const isOk = parseInt(chosen)===parseInt(correct);
+  Array.from(optsDiv.querySelectorAll('.opt')).forEach(btn=>{
+    btn.disabled=true;
+    if(parseInt(btn.dataset.orig)===parseInt(correct)) btn.classList.add('correct');
+    else if(parseInt(btn.dataset.orig)===parseInt(chosen)&&!isOk) btn.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb-'+qIdx);
+  fb.style.display='block';
+  fb.className='q-feedback '+(isOk?'correct':'wrong');
+  fb.textContent=(isOk?'✅ Correct! ':'❌ Wrong. ')+questions[qIdx].exp;
+  document.getElementById('card-'+qIdx).classList.add(isOk?'answered-correct':'answered-wrong');
+  if(isOk) score++; else wrong++;
+  answered++;
+  updateSticky();
+  if(answered===questions.length){
+    document.getElementById('submitBtn').disabled=false;
+    setTimeout(()=>document.getElementById('submitBtn').scrollIntoView({behavior:'smooth',block:'center'}),400);
+  }
+}
+
+function updateSticky() {
+  const total=questions.length, done=score+wrong;
+  const pct=done>0?Math.round(score/done*100):0;
+  document.getElementById('sNum').textContent=`${answered}/${total} أجبت`;
+  document.getElementById('sC').textContent=`✅ ${score}`;
+  document.getElementById('sW').textContent=`❌ ${wrong}`;
+  document.getElementById('sP').textContent=`📊 ${pct}%`;
+  document.getElementById('sFill').style.width=(total>0?Math.round(answered/total*100):0)+'%';
+}
+
+function showResults() {
+  const total=questions.length, pct=Math.round(score/total*100);
+  document.getElementById('rScore').textContent=score;
+  document.getElementById('rTotal').textContent=total;
+  document.getElementById('rC').textContent=score;
+  document.getElementById('rW').textContent=wrong;
+  document.getElementById('rP').textContent=pct+'%';
+  setTimeout(()=>{ document.getElementById('ringFg').style.strokeDashoffset=402-(402*pct/100); },100);
+  document.getElementById('rMsg').textContent=
+    pct>=90?'🌟 Excellent! أنت متقن لمادة الكمبيوتر!':
+    pct>=75?'👏 Very Good! مجهود رائع، كمّل!':
+    pct>=60?'👍 Good! راجع الغلط وحاول تاني!':'📚 تحتاج مراجعة أكتر، إنت قادر!';
+  const rev=document.getElementById('reviewDiv');
+  rev.innerHTML='<h3>📋 مراجعة الإجابات الغلط</h3>';
+  let hasWrong=false;
+  questions.forEach((q,i)=>{
+    const card=document.getElementById('card-'+i);
+    if(card&&card.classList.contains('answered-wrong')){
+      hasWrong=true;
+      rev.innerHTML+=`<div class="rev-item wrong">
+        <div class="rt">❌ Q${q.n}: ${q.q}</div>
+        <div>✅ الإجابة الصحيحة: <strong>${q.opts[q.c]}</strong></div>
+        <div class="exp">${q.exp}</div>
+      </div>`;
+    }
+  });
+  if(!hasWrong) rev.innerHTML='<p style="color:#10b981;text-align:center;padding:24px;font-size:1.1em;">🎉 كل إجاباتك صح! ممتاز!</p>';
+  document.getElementById('resultsBox').style.display='block';
+  document.getElementById('resultsBox').scrollIntoView({behavior:'smooth'});
+}
+
+function goHome() {
+  document.getElementById('quizWrapper').style.display='none';
+  document.getElementById('stickyBar').style.display='none';
+  document.getElementById('startScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
